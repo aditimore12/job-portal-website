@@ -1,0 +1,14 @@
+{
+  "name": "job-portal-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A candidate and recruiter marketplace with job discovery and an applicant pipeline.",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test",
+    "check": "node --check server.js && node --check public/app.js"
+  }
+}

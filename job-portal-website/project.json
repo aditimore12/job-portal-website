@@ -1,0 +1,634 @@
+{
+  "slug": "job-portal-website",
+  "name": "TalentBridge — Job Portal Website",
+  "short": "TalentBridge",
+  "description": "A candidate and recruiter marketplace with job discovery and an applicant pipeline.",
+  "tagline": "The next right opportunity starts here.",
+  "theme": "jobs",
+  "roles": [
+    {
+      "id": "candidate",
+      "label": "Candidate"
+    },
+    {
+      "id": "employer",
+      "label": "Employer / recruiter"
+    },
+    {
+      "id": "admin",
+      "label": "Platform admin"
+    }
+  ],
+  "resources": [
+    {
+      "key": "jobs",
+      "label": "Job listings",
+      "icon": "💼",
+      "fields": [
+        {
+          "name": "title",
+          "label": "Job title",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "company",
+          "label": "Company",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "location",
+          "label": "Location",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "workMode",
+          "label": "Work mode",
+          "type": "select",
+          "required": true,
+          "options": [
+            "On-site",
+            "Hybrid",
+            "Remote"
+          ]
+        },
+        {
+          "name": "employmentType",
+          "label": "Employment type",
+          "type": "select",
+          "required": true,
+          "options": [
+            "Full-time",
+            "Part-time",
+            "Contract",
+            "Internship"
+          ]
+        },
+        {
+          "name": "experienceLevel",
+          "label": "Experience level",
+          "type": "select",
+          "required": true,
+          "options": [
+            "Entry",
+            "Associate",
+            "Mid-level",
+            "Senior",
+            "Lead"
+          ]
+        },
+        {
+          "name": "salaryMin",
+          "label": "Minimum salary (₹)",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "salaryMax",
+          "label": "Maximum salary (₹)",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "skills",
+          "label": "Skills (comma separated)",
+          "type": "text",
+          "required": false
+        },
+        {
+          "name": "description",
+          "label": "Description",
+          "type": "textarea",
+          "required": false
+        },
+        {
+          "name": "status",
+          "label": "Status",
+          "type": "select",
+          "required": true,
+          "options": [
+            "Draft",
+            "Published",
+            "Paused",
+            "Closed"
+          ],
+          "default": "Published"
+        },
+        {
+          "name": "employerEmail",
+          "label": "Recruiter email",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "companyId",
+          "label": "Company ID",
+          "type": "text",
+          "required": false
+        }
+      ],
+      "columns": [
+        "title",
+        "company",
+        "location",
+        "workMode",
+        "experienceLevel",
+        "status"
+      ],
+      "readRoles": [
+        "candidate",
+        "employer",
+        "admin"
+      ],
+      "writeRoles": [
+        "employer",
+        "admin"
+      ],
+      "deleteRoles": [
+        "employer",
+        "admin"
+      ],
+      "visibility": "public",
+      "description": ""
+    },
+    {
+      "key": "companies",
+      "label": "Companies",
+      "icon": "🏢",
+      "fields": [
+        {
+          "name": "name",
+          "label": "Company name",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "industry",
+          "label": "Industry",
+          "type": "text",
+          "required": false
+        },
+        {
+          "name": "location",
+          "label": "Headquarters",
+          "type": "text",
+          "required": false
+        },
+        {
+          "name": "website",
+          "label": "Website",
+          "type": "text",
+          "required": false
+        },
+        {
+          "name": "description",
+          "label": "About company",
+          "type": "textarea",
+          "required": false
+        },
+        {
+          "name": "status",
+          "label": "Verification",
+          "type": "select",
+          "required": true,
+          "options": [
+            "Pending",
+            "Verified",
+            "Suspended"
+          ],
+          "default": "Pending"
+        },
+        {
+          "name": "employerEmail",
+          "label": "Primary recruiter",
+          "type": "text",
+          "required": true
+        }
+      ],
+      "columns": [
+        "name",
+        "industry",
+        "location",
+        "status",
+        "employerEmail"
+      ],
+      "readRoles": [
+        "candidate",
+        "employer",
+        "admin"
+      ],
+      "writeRoles": [
+        "employer",
+        "admin"
+      ],
+      "deleteRoles": [
+        "admin"
+      ],
+      "visibility": "all",
+      "description": ""
+    },
+    {
+      "key": "applications",
+      "label": "Applications",
+      "icon": "📨",
+      "fields": [
+        {
+          "name": "jobId",
+          "label": "Job ID",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "jobTitle",
+          "label": "Job title",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "candidateName",
+          "label": "Candidate name",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "candidateEmail",
+          "label": "Candidate email",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "skills",
+          "label": "Candidate skills",
+          "type": "text",
+          "required": false
+        },
+        {
+          "name": "resume",
+          "label": "Resume link / file name",
+          "type": "text",
+          "required": false
+        },
+        {
+          "name": "status",
+          "label": "Pipeline stage",
+          "type": "select",
+          "required": true,
+          "options": [
+            "New",
+            "Reviewing",
+            "Shortlisted",
+            "Interview",
+            "Offer",
+            "Hired",
+            "Rejected",
+            "Withdrawn"
+          ],
+          "default": "New"
+        },
+        {
+          "name": "appliedAt",
+          "label": "Applied on",
+          "type": "date",
+          "required": false
+        },
+        {
+          "name": "companyId",
+          "label": "Company ID",
+          "type": "text",
+          "required": false
+        }
+      ],
+      "columns": [
+        "jobTitle",
+        "candidateName",
+        "candidateEmail",
+        "status",
+        "appliedAt"
+      ],
+      "readRoles": [
+        "candidate",
+        "employer",
+        "admin"
+      ],
+      "writeRoles": [
+        "candidate",
+        "employer",
+        "admin"
+      ],
+      "deleteRoles": [
+        "employer",
+        "admin"
+      ],
+      "visibility": "own",
+      "description": ""
+    },
+    {
+      "key": "interviews",
+      "label": "Interviews",
+      "icon": "🗓️",
+      "fields": [
+        {
+          "name": "applicationId",
+          "label": "Application ID",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "candidateEmail",
+          "label": "Candidate email",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "jobTitle",
+          "label": "Job title",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "interviewAt",
+          "label": "Interview date",
+          "type": "datetime-local",
+          "required": true
+        },
+        {
+          "name": "interviewer",
+          "label": "Interviewer",
+          "type": "text",
+          "required": false
+        },
+        {
+          "name": "format",
+          "label": "Format",
+          "type": "select",
+          "required": true,
+          "options": [
+            "Video",
+            "Phone",
+            "On-site"
+          ]
+        },
+        {
+          "name": "status",
+          "label": "Status",
+          "type": "select",
+          "required": true,
+          "options": [
+            "Scheduled",
+            "Completed",
+            "Rescheduled",
+            "Cancelled"
+          ],
+          "default": "Scheduled"
+        },
+        {
+          "name": "meetingLink",
+          "label": "Meeting link",
+          "type": "text",
+          "required": false
+        },
+        {
+          "name": "companyId",
+          "label": "Company ID",
+          "type": "text",
+          "required": false
+        }
+      ],
+      "columns": [
+        "candidateEmail",
+        "jobTitle",
+        "interviewAt",
+        "interviewer",
+        "status"
+      ],
+      "readRoles": [
+        "candidate",
+        "employer",
+        "admin"
+      ],
+      "writeRoles": [
+        "employer",
+        "admin"
+      ],
+      "deleteRoles": [
+        "employer",
+        "admin"
+      ],
+      "visibility": "own",
+      "description": ""
+    },
+    {
+      "key": "savedJobs",
+      "label": "Saved jobs",
+      "icon": "🔖",
+      "fields": [
+        {
+          "name": "jobId",
+          "label": "Job ID",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "jobTitle",
+          "label": "Job title",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "candidateEmail",
+          "label": "Candidate email",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "savedAt",
+          "label": "Saved on",
+          "type": "date",
+          "required": false
+        }
+      ],
+      "columns": [
+        "jobTitle",
+        "candidateEmail",
+        "savedAt"
+      ],
+      "readRoles": [
+        "candidate",
+        "admin"
+      ],
+      "writeRoles": [
+        "candidate"
+      ],
+      "deleteRoles": [
+        "candidate"
+      ],
+      "visibility": "own",
+      "description": ""
+    }
+  ],
+  "seedUsers": [
+    {
+      "email": "admin@talentbridge.demo",
+      "name": "TalentBridge Admin",
+      "role": "admin",
+      "password": "Demo@1234",
+      "scope": {}
+    },
+    {
+      "email": "candidate@talentbridge.demo",
+      "name": "Riya Desai",
+      "role": "candidate",
+      "password": "Demo@1234",
+      "scope": {}
+    },
+    {
+      "email": "recruiter@talentbridge.demo",
+      "name": "Neel Joshi",
+      "role": "employer",
+      "password": "Demo@1234",
+      "scope": {
+        "companyId": "tb-northstar"
+      }
+    }
+  ],
+  "seedData": {
+    "companies": [
+      {
+        "id": "tb-northstar",
+        "name": "Northstar Labs",
+        "industry": "Software & AI",
+        "location": "Pune, India",
+        "website": "https://example.com/northstar",
+        "description": "A product engineering studio building tools for modern teams.",
+        "status": "Verified",
+        "employerEmail": "recruiter@talentbridge.demo"
+      },
+      {
+        "id": "tb-bluepeak",
+        "name": "BluePeak Health",
+        "industry": "Health technology",
+        "location": "Bengaluru, India",
+        "website": "https://example.com/bluepeak",
+        "description": "Digital health experiences and data platforms.",
+        "status": "Verified",
+        "employerEmail": "hr@bluepeak.demo"
+      }
+    ],
+    "jobs": [
+      {
+        "id": "demo-job-001",
+        "title": "Frontend Engineer",
+        "company": "Northstar Labs",
+        "location": "Pune, Maharashtra",
+        "workMode": "Hybrid",
+        "employmentType": "Full-time",
+        "experienceLevel": "Mid-level",
+        "salaryMin": 900000,
+        "salaryMax": 1400000,
+        "skills": "React, TypeScript, CSS, accessibility",
+        "description": "Build accessible product interfaces, collaborate with design and ship reliable experiences.",
+        "status": "Published",
+        "employerEmail": "recruiter@talentbridge.demo",
+        "companyId": "tb-northstar"
+      },
+      {
+        "id": "demo-job-002",
+        "title": "Product Designer",
+        "company": "BluePeak Health",
+        "location": "Bengaluru, Karnataka",
+        "workMode": "Remote",
+        "employmentType": "Full-time",
+        "experienceLevel": "Associate",
+        "salaryMin": 700000,
+        "salaryMax": 1100000,
+        "skills": "Figma, research, prototyping, design systems",
+        "description": "Shape thoughtful workflows for clinicians and patients.",
+        "status": "Published",
+        "employerEmail": "hr@bluepeak.demo",
+        "companyId": "tb-bluepeak"
+      },
+      {
+        "id": "demo-job-003",
+        "title": "Data Analyst Intern",
+        "company": "Northstar Labs",
+        "location": "Pune, Maharashtra",
+        "workMode": "On-site",
+        "employmentType": "Internship",
+        "experienceLevel": "Entry",
+        "salaryMin": 180000,
+        "salaryMax": 260000,
+        "skills": "SQL, Python, dashboards",
+        "description": "Support product and operations analytics with clear reporting.",
+        "status": "Published",
+        "employerEmail": "recruiter@talentbridge.demo",
+        "companyId": "tb-northstar"
+      }
+    ],
+    "applications": [
+      {
+        "jobId": "demo-job-001",
+        "jobTitle": "Frontend Engineer",
+        "candidateName": "Riya Desai",
+        "candidateEmail": "candidate@talentbridge.demo",
+        "skills": "React, TypeScript, CSS, Figma",
+        "resume": "riya-desai-resume.pdf",
+        "status": "Reviewing",
+        "appliedAt": "2026-12-21",
+        "companyId": "tb-northstar"
+      },
+      {
+        "jobId": "demo-job-002",
+        "jobTitle": "Product Designer",
+        "candidateName": "Riya Desai",
+        "candidateEmail": "candidate@talentbridge.demo",
+        "skills": "Figma, research, prototyping",
+        "resume": "riya-portfolio.pdf",
+        "status": "Interview",
+        "appliedAt": "2026-12-18",
+        "companyId": "tb-bluepeak"
+      }
+    ],
+    "interviews": [
+      {
+        "id": "app-interview-001",
+        "applicationId": "app-002",
+        "candidateEmail": "candidate@talentbridge.demo",
+        "jobTitle": "Product Designer",
+        "interviewAt": "2026-12-29T11:30",
+        "interviewer": "Ananya Rao",
+        "format": "Video",
+        "status": "Scheduled",
+        "meetingLink": "https://example.com/demo-meeting",
+        "companyId": "tb-bluepeak"
+      }
+    ],
+    "savedJobs": [
+      {
+        "jobId": "demo-job-003",
+        "jobTitle": "Data Analyst Intern",
+        "candidateEmail": "candidate@talentbridge.demo",
+        "savedAt": "2026-12-24"
+      }
+    ]
+  },
+  "adminRoles": [
+    "admin"
+  ],
+  "demoAccounts": [
+    {
+      "role": "Candidate",
+      "email": "candidate@talentbridge.demo"
+    },
+    {
+      "role": "Recruiter",
+      "email": "recruiter@talentbridge.demo"
+    },
+    {
+      "role": "Admin",
+      "email": "admin@talentbridge.demo"
+    }
+  ],
+  "homeResource": "jobs"
+}
